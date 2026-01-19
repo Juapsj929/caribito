@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pago de Facturas</title>
+
+    <style>
+        :root {
+            --primary: #2c7be5;
+            --secondary: #6c757d;
+            --success: #28a745;
+            --danger: #dc3545;
+            --light: #f8f9fa;
+            --dark: #343a40;
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            background-color: #f4f6f9;
+            color: #333;
+        }
+
+        header {
+            background-color: var(--primary);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        main {
+            max-width: 1100px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+
+        h2 {
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        table thead {
+            background-color: var(--light);
+        }
+
+        table th, table td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+            text-align: left;
+        }
+
+        table tr:hover {
+            background-color: #f1f1f1;
+        }
+
+        .status {
+            padding: 5px 10px;
+            border-radius: 5px;
+            color: white;
+            font-size: 13px;
+        }
+
+        .pendiente {
+            background-color: var(--danger);
+        }
+
+        .pagada {
+            background-color: var(--success);
+        }
+
+        form {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        form label {
+            font-weight: bold;
+        }
+
+        form input, form select {
+            width: 100%;
+            padding: 10px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        form button {
+            grid-column: span 2;
+            padding: 12px;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        form button:hover {
+            background-color: #1a68d1;
+        }
+
+        footer {
+            text-align: center;
+            padding: 15px;
+            background-color: var(--dark);
+            color: white;
+            margin-top: 40px;
+        }
+
+        @media (max-width: 768px) {
+            form {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Sistema de Pago de Facturas</h1>
+    <p>Consulta y paga tus facturas de forma rápida y segura</p>
+</header>
+
+<main>
+
+    <!-- LISTA DE FACTURAS -->
+    <section class="card">
+        <h2>Facturas Pendientes</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>N° Factura</th>
+                    <th>Cliente</th>
+                    <th>Fecha</th>
+                    <th>Monto</th>
+                    <th>Estado</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>FAC-001</td>
+                    <td>Juan Pérez</td>
+                    <td>05/01/2026</td>
+                    <td>$120.00</td>
+                    <td><span class="status pendiente">Pendiente</span></td>
+                </tr>
+                <tr>
+                    <td>FAC-002</td>
+                    <td>María López</td>
+                    <td>10/01/2026</td>
+                    <td>$250.00</td>
+                    <td><span class="status pendiente">Pendiente</span></td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <!-- FORMULARIO DE PAGO -->
+    <section class="card">
+        <h2>Realizar Pago</h2>
+
+        <form id="paymentForm">
+            <div>
+                <label>Número de Factura</label>
+                <input type="text" id="factura" required placeholder="FAC-001">
+            </div>
+
+            <div>
+                <label>Monto a Pagar</label>
+                <input type="number" id="monto" required placeholder="120.00">
+            </div>
+
+            <div>
+                <label>Método de Pago</label>
+                <select id="metodo" required>
+                    <option value="">Seleccione...</option>
+                    <option>Tarjeta de Crédito</option>
+                    <option>Tarjeta de Débito</option>
+                    <option>Transferencia Bancaria</option>
+                </select>
+            </div>
+
+            <div>
+                <label>Nombre del Titular</label>
+                <input type="text" id="titular" required>
+            </div>
+
+            <div>
+                <label>Número de Tarjeta / Referencia</label>
+                <input type="text" id="referencia" required>
+            </div>
+
+            <div>
+                <label>Fecha</label>
+                <input type="date" required>
+            </div>
+
+            <button type="submit">Pagar Factura</button>
+        </form>
+    </section>
+
+</main>
+
+<footer>
+    © 2026 - Sistema de Pago de Facturas
+</footer>
+
+<script>
+    document.getElementById("paymentForm").addEventListener("submit", function(e) {
+        e.preventDefault();
+
+        const factura = document.getElementById("factura").value;
+        const monto = document.getElementById("monto").value;
+
+        if (factura && monto) {
+            alert("✅ Pago realizado correctamente para la factura " + factura);
+            this.reset();
+        } else {
+            alert("❌ Complete todos los campos");
+        }
+    });
+</script>
+
+</body>
+</html>
